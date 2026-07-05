@@ -1,1 +1,10 @@
 {"ts":"2026-07-05T23:05:17Z","evento":"empresa_fundada","agente":"coo","sessao":null}
+{"ts":"2026-07-05T23:12:05Z","evento":"agente_iniciado","agente":"hotmart","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:12:06Z","evento":"agente_iniciado","agente":"vturb","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:13:11Z","evento":"agente_terminado","agente":"hotmart","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:13:40Z","evento":"agente_terminado","agente":"vturb","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:14:11Z","evento":"agente_iniciado","agente":"atomicat","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:16:12Z","evento":"agente_terminado","agente":"atomicat","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:16:44Z","evento":"agente_iniciado","agente":"meta-ads","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:18:47Z","evento":"agente_terminado","agente":"meta-ads","sessao":"2026-07-05-lancamento-produto-exemplo"}
+{"ts":"2026-07-05T23:24:20Z","evento":"painel_gerado","agente":"coo","sessao":null}

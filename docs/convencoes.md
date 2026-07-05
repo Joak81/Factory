@@ -23,7 +23,7 @@ de: hotmart                # agente que produziu esta entrega
 para: atomicat             # próximo agente, ou "ceo" se for entrega final
 tarefa: Estrutura da oferta e do checkout
 estado: concluido          # rascunho | concluido | bloqueado
-data: 2026-07-05T15:04:00Z # ISO 8601 UTC
+data: 2026-07-05T15:04:00Z # ISO 8601 UTC — momento da CONCLUSÃO da entrega
 requer: []                 # caminhos das entregas de que esta depende
 proximo_passo: Construir a página de vendas com base nesta estrutura
 ---

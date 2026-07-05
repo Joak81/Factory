@@ -1,9 +1,10 @@
 ---
 missao: 2026-07-05-lancamento-produto-exemplo
-estado: em-curso
+estado: concluida
 ordenado-por: ceo
 data: 2026-07-05T23:10:00Z
-nota: MISSÃO DE TESTE do sistema — produto fictício; nenhuma ação real nas plataformas.
+concluida-em: 2026-07-05T23:20:00Z
+nota: MISSÃO DE TESTE do sistema — produto fictício; nenhuma ação real nas plataformas. Fica como exemplo vivo do fluxo de handoffs.
 ---
 
 # Missão: Lançamento do "Método Foco Total" (teste do sistema)
@@ -23,8 +24,12 @@ Testar o pipeline completo da empresa com um produto de exemplo: **"Método Foco
 
 ## Checklist
 
-- [ ] 1 — Oferta (hotmart)
-- [ ] 2 — Roteiro VSL (vturb)
-- [ ] 3 — Página e funil (atomicat)
-- [ ] 4 — Campanha (meta-ads)
-- [ ] Síntese ao CEO
+- [x] 1 — Oferta (hotmart) — `01-hotmart-para-atomicat--estrutura-da-oferta.md`
+- [x] 2 — Roteiro VSL (vturb) — `02-vturb-para-atomicat--roteiro-vsl.md`
+- [x] 3 — Página e funil (atomicat) — `03-atomicat-para-meta-ads--pagina-e-funil.md` (MCP verificado em leitura: OK)
+- [x] 4 — Campanha (meta-ads) — `04-meta-ads-para-ceo--campanha.md`
+- [x] Síntese ao CEO
+
+## Síntese (COO)
+
+Pipeline completo executado com sucesso: Vaga 1 em paralelo (hotmart + vturb), Vaga 2 (atomicat, com verificação real da ligação MCP — só leitura), Vaga 3 (meta-ads). As 4 entregas têm cabeçalhos de handoff válidos (auditoria adversarial: aprovada). Sendo um produto fictício, as decisões pendentes (preços, orçamento, publicação) não se aplicam — a missão fica como exemplo vivo do fluxo da empresa.

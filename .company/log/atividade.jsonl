@@ -8,3 +8,15 @@
 {"ts":"2026-07-05T23:16:44Z","evento":"agente_iniciado","agente":"meta-ads","sessao":"2026-07-05-lancamento-produto-exemplo"}
 {"ts":"2026-07-05T23:18:47Z","evento":"agente_terminado","agente":"meta-ads","sessao":"2026-07-05-lancamento-produto-exemplo"}
 {"ts":"2026-07-05T23:24:20Z","evento":"painel_gerado","agente":"coo","sessao":null}
+{"ts":"2026-07-06T01:03:27Z","evento":"sessao_iniciada","agente":"coo","sessao":"4c6ab611-2a5c-5428-9b67-002a9f434743"}
+{"ts":"2026-07-06T01:30:22Z","evento":"sessao_iniciada","agente":"coo","sessao":"4c6ab611-2a5c-5428-9b67-002a9f434743"}
+{"ts":"2026-07-06T01:48:32Z","evento":"sessao_iniciada","agente":"coo","sessao":"4c6ab611-2a5c-5428-9b67-002a9f434743"}
+{"ts":"2026-07-06T08:32:44Z","evento":"sessao_iniciada","agente":"coo","sessao":"4c6ab611-2a5c-5428-9b67-002a9f434743"}
+{"ts":"2026-07-06T08:36:28Z","evento":"agente_iniciado","agente":"Plan","sessao":"4c6ab611-2a5c-5428-9b67-002a9f434743"}
+{"ts":"2026-07-06T08:41:55Z","evento":"agente_terminado","agente":"Plan","sessao":"4c6ab611-2a5c-5428-9b67-002a9f434743"}
+{"ts": "2026-07-06T08:46:48Z", "evento": "painel_gerado", "agente": "coo", "sessao": null}
+{"ts": "2026-07-06T08:49:26Z", "evento": "painel_gerado", "agente": "coo", "sessao": null}
+{"ts": "2026-07-06T08:49:51Z", "evento": "painel_gerado", "agente": "coo", "sessao": null}
+{"ts": "2026-07-06T08:50:33Z", "evento": "painel_gerado", "agente": "coo", "sessao": null}
+{"ts": "2026-07-06T08:50:33Z", "evento": "painel_gerado", "agente": "coo", "sessao": null}
+{"ts": "2026-07-06T08:52:11Z", "evento": "painel_gerado", "agente": "coo", "sessao": null}

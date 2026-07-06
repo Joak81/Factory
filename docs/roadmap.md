@@ -6,8 +6,10 @@
 - 4 subagentes em `.claude/agents/` (atomicat com acesso real via MCP; hotmart, meta-ads e vturb como consultores)
 - Convenção de handoff por ficheiros em `workspace/missoes/` (`docs/convencoes.md`)
 - Visibilidade: hooks → `.company/log/atividade.jsonl` + painel `/dashboard`
-- Skills de operação: `/dashboard`, `/reuniao`, `/lancamento`, `/relatorio`
-- Playbooks por agente (o CEO preenche as funções específicas)
+- Painel gerado deterministicamente por `scripts/gerar-painel.py` (whitelist dos 4 especialistas; eventos de subagentes internos ignorados)
+- **Centro de comando** no painel: formulários «Dar ordem» e «Afinar agente» → copiar → colar na conversa
+- Skills de operação: `/dashboard`, `/reuniao`, `/lancamento`, `/relatorio`, `/afinar`
+- Playbooks por agente (o CEO preenche as funções específicas, à mão ou via `/afinar`)
 
 ## Fase 2 — Integrações reais e automação (por construir)
 
@@ -23,4 +25,4 @@
 
 ## Fase 3 — Dashboard dedicado (opcional)
 
-Aplicação própria com o Claude Agent SDK (TypeScript): dashboard web em tempo real (WebSocket) com o estado de cada agente, fila de missões e aprovações assíncronas do CEO a partir do telemóvel. Só se justifica quando o volume de missões ultrapassar o que o painel estático + sessões do Claude Code resolvem bem.
+Aplicação própria com o Claude Agent SDK (TypeScript): dashboard web em tempo real (WebSocket) com o estado de cada agente, fila de missões e aprovações assíncronas do CEO a partir do telemóvel. O centro de comando (copiar-colar) da Fase 1 é o degrau intermédio; a Fase 3 substitui-o por ações diretas — botões que disparam mesmo os agentes (via API de triggers do Claude Code) sem passar pela conversa. Só se justifica quando o volume de missões ultrapassar o que o painel + sessões do Claude Code resolvem bem.

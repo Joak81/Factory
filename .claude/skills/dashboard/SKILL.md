@@ -1,6 +1,6 @@
 ---
 name: dashboard
-description: Regenera o painel da empresa (painel.html) a partir do log de atividade e do estado do workspace, e publica-o para o CEO. Usa quando o CEO pede o painel, o estado dos agentes ou "como está a empresa".
+description: Regenera o painel da empresa (painel.html) a partir do log de atividade, das missões e dos playbooks, e publica-o para o CEO. Usa quando o CEO pede o painel, o estado dos agentes ou "como está a empresa".
 ---
 
 # /dashboard — Painel da Empresa
@@ -9,31 +9,17 @@ Gera o painel visual do estado da Fábrica e publica-o ao CEO.
 
 ## Passos
 
-1. **Lê os dados:**
-   - `.company/log/atividade.jsonl` — últimos ~200 eventos (usa `tail -n 200`).
-   - Frontmatter de todos os `.md` em `workspace/missoes/*/` (missões e entregas).
+1. Corre `python3 "$CLAUDE_PROJECT_DIR"/scripts/gerar-painel.py`. O script lê o log, as missões e os playbooks, escreve `.company/painel.html` e regista sozinho o evento `painel_gerado` no log.
+2. Se o script falhar, mostra o erro ao CEO e corrige o **script** — nunca escrevas o HTML à mão: o painel é determinístico por desenho.
+3. Publica `.company/painel.html` como Artifact (mesmo URL de sempre, se já existir nesta conta), usando como resumo a frase que o script imprime no stdout.
 
-2. **Calcula o estado de cada agente** (atomicat, hotmart, meta-ads, vturb):
-   - Último evento no log é `agente_iniciado` sem `agente_terminado` posterior → **a trabalhar** (verde pulsante).
-   - Último evento é `agente_terminado` → **disponível** (azul), com "última atividade" = timestamp.
-   - Sem eventos no log → **inativo** (cinzento).
-   - O COO (sessão principal) aparece sempre como **ativo** quando o painel é gerado.
+## O que o painel mostra
 
-3. **Escreve `.company/painel.html`** — HTML completamente autónomo:
-   - CSS inline, **dados embebidos na geração, zero pedidos externos** (sem fetch, sem CDNs).
-   - Tema claro e escuro (`prefers-color-scheme`).
-   - Rótulos em pt-PT.
-
-4. **Conteúdo do painel:**
-   - Cabeçalho: "Fábrica — Painel da Empresa" + data/hora de geração (UTC).
-   - **5 cartões** (COO + 4 especialistas): ponto de estado colorido, nome, especialidade, última tarefa (da entrega mais recente com `de: <agente>`), última entrega (nome do ficheiro + estado), timestamp da última atividade.
-   - **Missões**: tabela com slug, estado, entregas concluídas/total.
-   - **Handoffs pendentes**: entregas `estado: concluido` cujo `para:` ainda não produziu a entrega seguinte (destinatário ≠ ceo).
-   - **Feed de atividade**: últimos 20 eventos do log, mais recente primeiro ("15:04 — atomicat terminou trabalho").
-
-5. **Publica** o ficheiro ao CEO como Artifact (ou envia o ficheiro renderizado), com uma frase de resumo (ex.: "2 agentes trabalharam hoje; 1 handoff pendente").
+- **Equipa**: 5 cartões (COO + 4 especialistas) com estado (a trabalhar / disponível / inativo), última tarefa, última entrega e o chip «caderno N/5» (preenchimento do playbook).
+- **Centro de comando**: formulários «Dar ordem» e «Afinar agente» que geram o texto para o CEO copiar e colar na conversa.
+- **Missões** (estado + progresso), **handoffs pendentes** e **atividade recente** (últimos 20 eventos).
 
 ## Notas
 
-- Se o log não existir ainda, gera o painel na mesma com todos os agentes "inativo" e diz ao CEO que o registo começa na próxima sessão.
-- Regista a geração no log: `"$CLAUDE_PROJECT_DIR"/scripts/log-evento.sh painel_gerado </dev/null`.
+- Se o log não existir ainda, o painel gera na mesma com todos os agentes "inativo".
+- O gerador só conta como especialistas os 4 agentes da empresa — eventos de subagentes internos do Claude Code são ignorados.

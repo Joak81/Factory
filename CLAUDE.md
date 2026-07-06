@@ -29,6 +29,7 @@ Cada especialista tem um caderno de funções em `playbooks/<nome>.md`, que o CE
 - `/reuniao` — briefing do dia: o que se passou, o que está pendente, prioridades
 - `/lancamento <produto>` — pipeline completo de lançamento de um produto digital
 - `/relatorio [missão|período]` — relatório executivo para o CEO
+- `/afinar <agente>[: instrução]` — regista instruções do CEO no caderno de funções do agente (sem instrução: entrevista guiada)
 
 ## Regras permanentes
 
